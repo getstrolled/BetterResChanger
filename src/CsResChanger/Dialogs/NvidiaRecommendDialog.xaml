@@ -1,0 +1,37 @@
+<Window x:Class="BetterResChanger.Dialogs.NvidiaRecommendDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NVIDIA GPU detected"
+        SizeToContent="Height"
+        Width="440"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource AppBackground}"
+        Foreground="{DynamicResource AppText}">
+    <Border Padding="20">
+        <StackPanel>
+            <TextBlock Text="We detected an NVIDIA GPU"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,12" />
+            <TextBlock TextWrapping="Wrap"
+                       Foreground="{DynamicResource AppMuted}"
+                       Margin="0,0,0,16"
+                       Text="BetterResChanger can apply resolution changes through the NVIDIA driver path first (often smoother when alt-tabbing from games like CS2). If you see flicker, black screens, or odd behavior on hybrid laptops, turn “Prefer NVIDIA driver path” off in settings." />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="NotNowBtn"
+                        Content="Not now"
+                        MinWidth="100"
+                        Margin="0,0,8,0"
+                        Padding="14,8"
+                        Click="NotNowBtn_OnClick" />
+                <Button x:Name="YesBtn"
+                        Content="Yes, turn it on"
+                        MinWidth="140"
+                        Padding="14,8"
+                        IsDefault="True"
+                        Click="YesBtn_OnClick" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

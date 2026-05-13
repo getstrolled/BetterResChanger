@@ -1,0 +1,432 @@
+﻿<Window x:Class="BetterResChanger.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="clr-namespace:BetterResChanger.Converters"
+        Title="BetterResChanger"
+        Height="640"
+        Width="920"
+        MinHeight="560"
+        MinWidth="820"
+        Background="{DynamicResource AppBackground}"
+        Foreground="{DynamicResource AppText}">
+    <Window.Resources>
+        <conv:SectionToVisibilityConverter x:Key="SectionToVisibility" />
+    </Window.Resources>
+    <DockPanel>
+        <!-- Title strip -->
+        <Border DockPanel.Dock="Top"
+                Background="{DynamicResource AppTitleBar}"
+                BorderBrush="{DynamicResource AppBorder}"
+                BorderThickness="0,0,0,1"
+                Padding="20,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image Grid.Column="0"
+                       Width="48"
+                       Height="48"
+                       Margin="0,0,14,0"
+                       VerticalAlignment="Center"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       SnapsToDevicePixels="True"
+                       Source="pack://application:,,,/Assets/AppIcon.png" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="BetterResChanger"
+                               FontSize="19"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource AppText}" />
+                    <TextBlock Text="Display presets · tray · hotkeys · optional NVIDIA path"
+                               FontSize="12"
+                               Margin="0,3,0,0"
+                               Foreground="{DynamicResource SteamFieldForeground}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Steam-style nav: grouped category dropdowns -->
+        <Border DockPanel.Dock="Top"
+                Background="{DynamicResource SteamNavBackground}"
+                BorderBrush="{DynamicResource AppBorder}"
+                BorderThickness="0,0,0,1"
+                Padding="16,10,16,12">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,18,0" MinWidth="168">
+                        <TextBlock Text="Program"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource AppMuted}"
+                                   Margin="0,0,0,4" />
+                        <ComboBox ItemsSource="{Binding ProgramPages}"
+                                  SelectedItem="{Binding SelectedProgramPage, Mode=TwoWay}"
+                                  DisplayMemberPath="Label"
+                                  MaxDropDownHeight="360" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,0" MinWidth="188">
+                        <TextBlock Text="Display"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource AppMuted}"
+                                   Margin="0,0,0,4" />
+                        <ComboBox ItemsSource="{Binding DisplayPages}"
+                                  SelectedItem="{Binding SelectedDisplayPage, Mode=TwoWay}"
+                                  DisplayMemberPath="Label"
+                                  MaxDropDownHeight="360" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,0" MinWidth="188">
+                        <TextBlock Text="Automation"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource AppMuted}"
+                                   Margin="0,0,0,4" />
+                        <ComboBox ItemsSource="{Binding AutomationPages}"
+                                  SelectedItem="{Binding SelectedAutomationPage, Mode=TwoWay}"
+                                  DisplayMemberPath="Label"
+                                  MaxDropDownHeight="360" />
+                    </StackPanel>
+                    <StackPanel MinWidth="168">
+                        <TextBlock Text="Driver"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource AppMuted}"
+                                   Margin="0,0,0,4" />
+                        <ComboBox ItemsSource="{Binding DriverPages}"
+                                  SelectedItem="{Binding SelectedDriverPage, Mode=TwoWay}"
+                                  DisplayMemberPath="Label"
+                                  MaxDropDownHeight="360" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom"
+                Background="{DynamicResource AppSurface}"
+                BorderBrush="{DynamicResource AppBorder}"
+                BorderThickness="0,1,0,0"
+                Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{DynamicResource AppMuted}"
+                           FontSize="12"
+                           Text="{Binding AppVersionDisplay, Mode=OneWay}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Text="Double-click tray icon to reopen"
+                               VerticalAlignment="Center"
+                               Margin="0,0,16,0"
+                               Foreground="{DynamicResource AppMuted}"
+                               FontSize="12" />
+                    <Button Content="Save settings"
+                            Style="{DynamicResource SteamPrimaryButton}"
+                            Command="{Binding SaveCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- One section visible; inner scroll only when content exceeds area -->
+        <Grid Margin="20,14,20,16">
+            <!-- General -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Visibility="{Binding CurrentSection, Converter={StaticResource SectionToVisibility}, ConverterParameter=General}">
+                <Border Style="{DynamicResource SteamCard}" Margin="0,0,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource SectionTitle}" Text="Appearance &amp; startup" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Theme" VerticalAlignment="Center" Margin="0,8" />
+                            <ComboBox Grid.Column="1"
+                                      Width="260"
+                                      HorizontalAlignment="Left"
+                                      Margin="0,4"
+                                      ItemsSource="{Binding Themes}"
+                                      SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" />
+                            <TextBlock Grid.Row="1"
+                                       Text="Start with Windows"
+                                       VerticalAlignment="Center"
+                                       Margin="0,8" />
+                            <CheckBox Grid.Row="1"
+                                      Grid.Column="1"
+                                      Margin="0,4"
+                                      VerticalAlignment="Center"
+                                      Content="Launch minimized to tray (adds this app to your user login items)"
+                                      IsChecked="{Binding StartWithWindows, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+
+            <!-- Slots -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Visibility="{Binding CurrentSection, Converter={StaticResource SectionToVisibility}, ConverterParameter=Slots}">
+                <Border Style="{DynamicResource SteamCard}" Margin="0,0,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource SectionTitle}" Text="Quick slots &amp; default" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Slot 1" VerticalAlignment="Center" Margin="0,8" />
+                            <ComboBox Grid.Column="1"
+                                      Margin="0,4"
+                                      ItemsSource="{Binding Presets}"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Id"
+                                      SelectedValue="{Binding Slot1PresetId, Mode=TwoWay}" />
+                            <TextBlock Grid.Row="1" Text="Slot 2" VerticalAlignment="Center" Margin="0,8" />
+                            <ComboBox Grid.Row="1"
+                                      Grid.Column="1"
+                                      Margin="0,4"
+                                      ItemsSource="{Binding Presets}"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Id"
+                                      SelectedValue="{Binding Slot2PresetId, Mode=TwoWay}" />
+                            <TextBlock Grid.Row="2" Text="Default (restore)" VerticalAlignment="Center" Margin="0,8" />
+                            <ComboBox Grid.Row="2"
+                                      Grid.Column="1"
+                                      Margin="0,4"
+                                      ItemsSource="{Binding Presets}"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Id"
+                                      SelectedValue="{Binding DefaultPresetId, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+
+            <!-- Presets -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Visibility="{Binding CurrentSection, Converter={StaticResource SectionToVisibility}, ConverterParameter=Presets}">
+                <Border Style="{DynamicResource SteamCard}" Margin="0,0,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource SectionTitle}" Text="Presets" />
+                        <ItemsControl ItemsSource="{Binding Presets}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource AppBorder}"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="0,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="200" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                                     VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1"
+                                                       Margin="14,0"
+                                                       VerticalAlignment="Center"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource AppMuted}"
+                                                       FontSize="12"
+                                                       Text="{Binding TopologySummary}" />
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                                <Button Content="Import"
+                                                        Style="{DynamicResource SteamSecondaryButton}"
+                                                        Margin="0,0,8,0"
+                                                        Command="{Binding DataContext.ImportCurrentCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Content="Apply"
+                                                        Style="{DynamicResource SteamSecondaryButton}"
+                                                        Margin="0,0,8,0"
+                                                        Command="{Binding DataContext.ApplyPresetCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Content="Remove"
+                                                        Style="{DynamicResource SteamSecondaryButton}"
+                                                        Command="{Binding DataContext.RemovePresetCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Content="Add preset from current display"
+                                Style="{DynamicResource SteamSecondaryButton}"
+                                HorizontalAlignment="Left"
+                                Margin="0,12,0,0"
+                                Command="{Binding AddPresetCommand}" />
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+
+            <!-- NVIDIA -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Visibility="{Binding CurrentSection, Converter={StaticResource SectionToVisibility}, ConverterParameter=Nvidia}">
+                <Border Style="{DynamicResource SteamCard}" Margin="0,0,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource SectionTitle}" Text="NVIDIA driver (NVAPI)" />
+                        <TextBlock TextWrapping="Wrap"
+                                   Foreground="{DynamicResource AppMuted}"
+                                   Margin="0,0,0,10"
+                                   FontSize="12"
+                                   Text="Uses the same driver API family as the control panel—not the panel app itself. If NVAPI is unavailable, Windows presets still work." />
+                        <TextBlock Text="{Binding NvidiaStatusText, Mode=OneWay}"
+                                   Margin="0,0,0,10"
+                                   Foreground="{DynamicResource AppMuted}"
+                                   FontSize="12" />
+                        <CheckBox Content="Prefer NVIDIA driver path (single NVAPI commit when possible; falls back to Windows if matching fails)"
+                                  IsChecked="{Binding PreferNvidiaTopologyApply, Mode=TwoWay}"
+                                  Margin="0,0,0,12" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Global scaling" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1"
+                                      Width="360"
+                                      HorizontalAlignment="Left"
+                                      ItemsSource="{Binding NvidiaModes}"
+                                      SelectedItem="{Binding GlobalNvidiaScaling, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+
+            <!-- Rules -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Visibility="{Binding CurrentSection, Converter={StaticResource SectionToVisibility}, ConverterParameter=Rules}">
+                <Border Style="{DynamicResource SteamCard}" Margin="0,0,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource SectionTitle}" Text="Per-process rules" />
+                        <TextBlock TextWrapping="Wrap"
+                                   Foreground="{DynamicResource AppMuted}"
+                                   Margin="0,0,0,10"
+                                   FontSize="12"
+                                   Text="While a matching process is running, its preset is applied (first rule wins). When no rule matches, the default preset is restored. Use Running… to pick a process instead of typing." />
+                        <ItemsControl ItemsSource="{Binding ProcessRules}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="200" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Text="{Binding ProcessName, UpdateSourceTrigger=PropertyChanged}"
+                                                 MinWidth="160" />
+                                        <Button Grid.Column="1"
+                                                Content="Running…"
+                                                Style="{DynamicResource SteamSecondaryButton}"
+                                                Margin="8,0,8,0"
+                                                Command="{Binding DataContext.PickProcessCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}" />
+                                        <ComboBox Grid.Column="2"
+                                                  ItemsSource="{Binding DataContext.Presets, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                  DisplayMemberPath="Name"
+                                                  SelectedValuePath="Id"
+                                                  SelectedValue="{Binding WhileRunningPresetId, Mode=TwoWay}" />
+                                        <Button Grid.Column="3"
+                                                Content="Remove"
+                                                Style="{DynamicResource SteamSecondaryButton}"
+                                                Margin="8,0,0,0"
+                                                Command="{Binding DataContext.RemoveRuleCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Content="Add rule"
+                                Style="{DynamicResource SteamSecondaryButton}"
+                                HorizontalAlignment="Left"
+                                Margin="0,12,0,0"
+                                Command="{Binding AddRuleCommand}" />
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+
+            <!-- Hotkeys -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Visibility="{Binding CurrentSection, Converter={StaticResource SectionToVisibility}, ConverterParameter=Hotkeys}">
+                <Border Style="{DynamicResource SteamCard}" Margin="0,0,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource SectionTitle}" Text="Global hotkeys" />
+                        <TextBlock TextWrapping="Wrap"
+                                   Foreground="{DynamicResource AppMuted}"
+                                   Margin="0,0,0,10"
+                                   FontSize="12"
+                                   Text="Focus a box and press the combination (include Ctrl/Alt/Shift/Win). Cleared keys save immediately." />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="88" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Slot 1" VerticalAlignment="Center" Margin="0,8" />
+                            <TextBox Grid.Column="1"
+                                     Margin="8,4"
+                                     IsReadOnly="True"
+                                     Text="{Binding HotkeySlot1Text, Mode=OneWay}"
+                                     PreviewKeyDown="HotkeyBox_OnPreviewKeyDown"
+                                     Tag="1" />
+                            <Button Grid.Column="2"
+                                    Content="Clear"
+                                    Style="{DynamicResource SteamSecondaryButton}"
+                                    VerticalAlignment="Center"
+                                    Command="{Binding ClearHotkeyCommand}"
+                                    CommandParameter="1" />
+                            <TextBlock Grid.Row="1" Text="Slot 2" VerticalAlignment="Center" Margin="0,8" />
+                            <TextBox Grid.Row="1"
+                                     Grid.Column="1"
+                                     Margin="8,4"
+                                     IsReadOnly="True"
+                                     Text="{Binding HotkeySlot2Text, Mode=OneWay}"
+                                     PreviewKeyDown="HotkeyBox_OnPreviewKeyDown"
+                                     Tag="2" />
+                            <Button Grid.Row="1"
+                                    Grid.Column="2"
+                                    Content="Clear"
+                                    Style="{DynamicResource SteamSecondaryButton}"
+                                    VerticalAlignment="Center"
+                                    Command="{Binding ClearHotkeyCommand}"
+                                    CommandParameter="2" />
+                            <TextBlock Grid.Row="2" Text="Default" VerticalAlignment="Center" Margin="0,8" />
+                            <TextBox Grid.Row="2"
+                                     Grid.Column="1"
+                                     Margin="8,4"
+                                     IsReadOnly="True"
+                                     Text="{Binding HotkeyDefaultText, Mode=OneWay}"
+                                     PreviewKeyDown="HotkeyBox_OnPreviewKeyDown"
+                                     Tag="0" />
+                            <Button Grid.Row="2"
+                                    Grid.Column="2"
+                                    Content="Clear"
+                                    Style="{DynamicResource SteamSecondaryButton}"
+                                    VerticalAlignment="Center"
+                                    Command="{Binding ClearHotkeyCommand}"
+                                    CommandParameter="0" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</Window>

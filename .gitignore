@@ -1,0 +1,31 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Build outputs
+bin/[Dd]ebug/
+bin/[Rr]elease/
+obj/[Dd]ebug/
+obj/[Rr]elease/
+
+# Local packaging / dev-only (not application source)
+dist/
+distribution/
+scripts/
+installer/
+.github/
+src/CsResChanger/Assets/rebuild-appicon.ps1

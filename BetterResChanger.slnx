@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BetterResChanger.Core/BetterResChanger.Core.csproj" />
+    <Project Path="src/CsResChanger/BetterResChanger.csproj" />
+  </Folder>
+</Solution>
